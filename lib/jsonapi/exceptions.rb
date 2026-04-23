@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 module JSONAPI
+  # HTTP 422 symbol name varies across Rack versions (:unprocessable_entity on Rack 2.x, :unprocessable_content on Rack 3.1+).
+  UNPROCESSABLE_ENTITY_STATUS =
+    if Rack::Utils::SYMBOL_TO_STATUS_CODE.key?(:unprocessable_content)
+      :unprocessable_content
+    else
+      :unprocessable_entity
+    end
+
   module Exceptions
     class Error < RuntimeError
       attr_reader :error_object_overrides
